@@ -118,7 +118,26 @@ page 70148 "MJS Posted Whse. Shpt Line API"
                 {
                     Caption = 'Shipping Package No.';
                 }
+                // 26.1.0.56: the open shipment line this was posted from, and
+                // its shipping packages [{"packageNo","quantity","fullCase"}].
+                field(whseShipmentLineNo; Rec."Whse Shipment Line No.")
+                {
+                    Caption = 'Whse. Shipment Line No.';
+                }
+                field(packagesJson; PackagesJsonText)
+                {
+                    Caption = 'Shipping Packages';
+                }
             }
         }
     }
+    var
+        PackagesJsonText: Text;
+
+    trigger OnAfterGetRecord()
+    var
+        PickMgt: Codeunit "MJS Whse. Pick Mgt.";
+    begin
+        PackagesJsonText := PickMgt.PostedLinePackagesJson(Rec);
+    end;
 }

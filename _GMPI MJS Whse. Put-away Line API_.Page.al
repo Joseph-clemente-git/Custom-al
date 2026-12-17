@@ -93,6 +93,28 @@ page 70128 "MJS Whse. Put-away Line API"
                 {
                     Caption = 'Qty. Outstanding';
                 }
+                // 26.1.0.56 (AL-CR-04/05): lot and line identity for split and
+                // alternate-bin registration.
+                field(lotNo; Rec."Lot No.")
+                {
+                    Caption = 'Lot No.';
+                }
+                field(expirationDate; Rec."Expiration Date")
+                {
+                    Caption = 'Expiration Date';
+                }
+                field(whseDocumentLineNo; Rec."Whse. Document Line No.")
+                {
+                    Caption = 'Whse. Document Line No.';
+                }
+                field(breakbulkNo; Rec."Breakbulk No.")
+                {
+                    Caption = 'Breakbulk No.';
+                }
+                field(zoneCode; Rec."Zone Code")
+                {
+                    Caption = 'Zone Code';
+                }
                 field(dueDate; Rec."Due Date")
                 {
                     Caption = 'Due Date';

@@ -25,6 +25,7 @@ pageextension 70102 "MJS Whse. Pick Package" extends "Whse. Pick Subform"
     begin
         ShippingPackages := '';
         if Rec."Whse. Document Type" = Rec."Whse. Document Type"::Shipment then
-            ShippingPackages := PickMgt.PackagesText(Rec."Whse. Document No.", Rec."Item No.", '');
+            // 26.1.0.56: per shipment line (AL-CR-01/02), item-level before.
+            ShippingPackages := PickMgt.LinePackagesText(Rec."Whse. Document No.", Rec."Whse. Document Line No.", Rec."Item No.", '');
     end;
 }

@@ -45,6 +45,12 @@ page 70126 "MJS Whse. Pick Line API"
                 {
                     Caption = 'Whse. Document No.';
                 }
+                // 26.1.0.56: the Warehouse Shipment Line No. of a pick line
+                // (AL-CR-01 registers by it).
+                field(whseDocumentLineNo; Rec."Whse. Document Line No.")
+                {
+                    Caption = 'Whse. Document Line No.';
+                }
                 field(sourceNo; Rec."Source No.")
                 {
                     Caption = 'Source No.';

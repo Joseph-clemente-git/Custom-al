@@ -2,6 +2,7 @@ codeunit 70133 "MJS Whse. Post Mgt."
 {
     var NoShipmentLinesErr: Label 'Warehouse shipment %1 has no lines to post.', Comment = '%1 = warehouse shipment no.';
     NoReceiptLinesErr: Label 'Warehouse receipt %1 has no lines to post.', Comment = '%1 = warehouse receipt no.';
+    NegativeQtyToReceiveErr: Label 'Qty. to Receive on receipt line %1 cannot be negative.', Comment = '%1 = line no.';
     /// <summary>
     /// Posts a Warehouse Shipment through BC's standard Whse.-Post Shipment
     /// codeunit (5763) — the same routine the BC client's Post action on the
@@ -58,10 +59,15 @@ codeunit 70133 "MJS Whse. Post Mgt."
     /// lot-tracked line the lots must total the same quantity, or BC refuses
     /// to post.
     /// </summary>
+    /// AL-CR-03 (26.1.0.56): 0 is a supported value — a line counted as not
+    /// delivered. Post Receipt then posts nothing for it (BC posts only lines
+    /// with Qty. to Receive above 0) and the whole outstanding quantity stays
+    /// open on the receipt; other lines post as counted.
     procedure SetQtyToReceive(WhseRcptHeader: Record "Warehouse Receipt Header"; LineNo: Integer; QtyToReceive: Decimal)
     var
         WhseRcptLine: Record "Warehouse Receipt Line";
     begin
+        if QtyToReceive < 0 then Error(NegativeQtyToReceiveErr, LineNo);
         WhseRcptLine.Get(WhseRcptHeader."No.", LineNo);
         WhseRcptLine.Validate("Qty. to Receive", QtyToReceive);
         WhseRcptLine.Modify(true);

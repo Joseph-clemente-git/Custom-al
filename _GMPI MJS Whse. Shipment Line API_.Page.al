@@ -103,8 +103,9 @@ page 70138 "MJS Whse. Shipment Line API"
                 {
                     Caption = 'Shipping Package No.';
                 }
-                // GMPI 26.1.0.45: the item's shipping packages with the
-                // quantity in each, as [{"packageNo","quantity"}].
+                // GMPI 26.1.0.45: the shipping packages with the quantity in
+                // each, as [{"packageNo","quantity"}]; per line from 26.1.0.56
+                // (adds "fullCase").
                 field(packagesJson; PackagesJsonText)
                 {
                     Caption = 'Shipping Packages';
@@ -119,6 +120,8 @@ page 70138 "MJS Whse. Shipment Line API"
     var
         PickMgt: Codeunit "MJS Whse. Pick Mgt.";
     begin
-        PackagesJsonText := PickMgt.PackagesJson(Rec."No.", Rec."Item No.");
+        // 26.1.0.56: this line's own packages (AL-CR-02), with "fullCase";
+        // lines packed before fall back to the item's packages as before.
+        PackagesJsonText := PickMgt.LinePackagesJson(Rec."No.", Rec."Line No.", Rec."Item No.");
     end;
 }

@@ -64,7 +64,50 @@ page 70114 "MJS Bin Content API"
                 {
                     Caption = 'Quantity (Base)';
                 }
+                // 26.1.0.58: the Replenishment report's pick bins (Bin Type with Pick), with zone and max quantity.
+                field(zoneCode; Rec."Zone Code")
+                {
+                    Caption = 'Zone Code';
+                }
+                field(binTypeCode; Rec."Bin Type Code")
+                {
+                    Caption = 'Bin Type Code';
+                }
+                field(minQty; Rec."Min. Qty.")
+                {
+                    Caption = 'Min. Qty.';
+                }
+                field(maxQty; Rec."Max. Qty.")
+                {
+                    Caption = 'Max. Qty.';
+                }
+                field(pickBin; PickBin)
+                {
+                    Caption = 'Pick Bin';
+                }
+                field(itemDescription; ItemDescription)
+                {
+                    Caption = 'Item Description';
+                }
             }
         }
     }
+
+    var
+        PickBin: Boolean;
+        ItemDescription: Text[100];
+
+    trigger OnAfterGetRecord()
+    var
+        BinType: Record "Bin Type";
+        Item: Record Item;
+    begin
+        PickBin := false;
+        if Rec."Bin Type Code" <> '' then
+            if BinType.Get(Rec."Bin Type Code") then
+                PickBin := BinType.Pick;
+        ItemDescription := '';
+        if Item.Get(Rec."Item No.") then
+            ItemDescription := Item.Description;
+    end;
 }

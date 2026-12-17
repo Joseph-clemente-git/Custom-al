@@ -57,6 +57,16 @@ page 70118 "MJS Item UOM API"
                 {
                     Caption = 'Sales App Applicable';
                 }
+                // 26.1.0.57 (V56-R5): the configured shipping case and its
+                // remainder policy, the same values Register Pick enforces.
+                field(shippingCase; Rec."MJS Shipping Case")
+                {
+                    Caption = 'Shipping Case';
+                }
+                field(caseRemainderAllowed; Rec."MJS Case Remainder Allowed")
+                {
+                    Caption = 'Case Remainder Allowed';
+                }
             }
         }
     }
