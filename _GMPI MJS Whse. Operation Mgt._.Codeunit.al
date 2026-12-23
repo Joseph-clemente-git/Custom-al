@@ -153,6 +153,19 @@ codeunit 70137 "MJS Whse. Operation Mgt."
     end;
 
     /// <summary>
+    /// Sets the bin of an activity line. BC looks the bin up within the line's
+    /// zone, so a bin in another zone first takes that zone.
+    /// </summary>
+    procedure SetLineBin(var Line: Record "Warehouse Activity Line"; BinCode: Code[20])
+    var
+        Bin: Record Bin;
+    begin
+        if Bin.Get(Line."Location Code", BinCode) then
+            Line."Zone Code" := Bin."Zone Code";
+        Line.Validate("Bin Code", BinCode);
+    end;
+
+    /// <summary>
     /// A destination bin must exist at the location and accept inbound
     /// movement.
     /// </summary>

@@ -183,7 +183,7 @@ codeunit 70135 "MJS Whse. Movement Mgt."
             Line.Get(MovementHeader.Type, MovementHeader."No.", LineNo);
         end;
         if (BinCode <> '') and (BinCode <> Line."Bin Code") then begin
-            Line.Validate("Bin Code", BinCode);
+            OperationMgt.SetLineBin(Line, BinCode);
             Line.Modify(true);
             if SuggestedBin <> '' then
                 OperationMgt.LogBinOverride(Line, SuggestedBin, BinCode, Qty, Reason, OperationId, AppUser);

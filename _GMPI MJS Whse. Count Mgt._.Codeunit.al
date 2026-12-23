@@ -16,7 +16,7 @@ codeunit 70138 "MJS Whse. Count Mgt."
         NoRowsErr: Label 'Send at least one counted row.';
         NotDirectedErr: Label 'Location %1 does not use directed put-away and pick. Count it in Business Central with the Physical Inventory Journal.', Comment = '%1 = location code';
         AdjustmentBinErr: Label 'Bin %1 is the adjustment bin of location %2 and cannot be counted.', Comment = '%1 = bin code, %2 = location code';
-        NoTemplateErr: Label 'Business Central has no Warehouse Journal Template of type Physical Inventory. Create one before counting from the app.';
+        TemplateDescriptionTxt: Label '%1 Journal', Comment = '%1 = journal template type';
         UomErr: Label 'Item %1 has no unit of measure %2.', Comment = '%1 = item no., %2 = unit of measure';
         CountedErr: Label 'The count of item %1 must be a number from 0 to 99,999.', Comment = '%1 = item no.';
         LotRequiredErr: Label 'Item %1 is lot-tracked in the warehouse: every counted row needs its Lot No.', Comment = '%1 = item no.';
@@ -116,12 +116,20 @@ codeunit 70138 "MJS Whse. Count Mgt."
 
     /// <summary>
     /// The MJSCOUNT batch of the first Physical Inventory template, for the
-    /// location; created on first use.
+    /// location; the template and the batch are created on first use.
     /// </summary>
     local procedure GetBatch(LocationCode: Code[10]; var Template: Record "Warehouse Journal Template"; var Batch: Record "Warehouse Journal Batch")
     begin
         Template.SetRange(Type, Template.Type::"Physical Inventory");
-        if not Template.FindFirst() then Error(NoTemplateErr);
+        if not Template.FindFirst() then begin
+            // The same template BC creates the first time someone opens the Whse. Phys. Inventory Journal.
+            Template.Init();
+            Template.Validate(Type, Template.Type::"Physical Inventory");
+            Template.Validate("Page ID");
+            Template.Name := CopyStr(Format(Template.Type), 1, MaxStrLen(Template.Name));
+            Template.Description := StrSubstNo(TemplateDescriptionTxt, Template.Type);
+            Template.Insert();
+        end;
         if Batch.Get(Template.Name, BatchNameTok, LocationCode) then
             exit;
         Batch.Init();

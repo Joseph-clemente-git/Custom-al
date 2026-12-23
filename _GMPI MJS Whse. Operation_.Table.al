@@ -8,6 +8,11 @@ table 70102 "MJS Whse. Operation"
     // registering twice, and a repeated call with the same id is a no-op.
     Caption = 'Warehouse App Operation';
     DataClassification = CustomerContent;
+    // 26.1.0.65: the warehouseOperations API page reads this table directly, and
+    // BC answers 403 when the web app's user has no permission set for it, which
+    // stops every register action. Read only; writes stay with codeunit
+    // "MJS Whse. Operation Mgt.".
+    InherentPermissions = R;
 
     fields
     {

@@ -40,7 +40,7 @@ page 70105 "MJS Registered Movement API"
                 {
                     Caption = 'Line No.';
                 }
-                field(whseActivityNo; Rec."Whse. Activity No.")
+                field(whseActivityNo; Rec."MJS Whse. Activity No.")
                 {
                     Caption = 'Whse. Activity No.';
                 }

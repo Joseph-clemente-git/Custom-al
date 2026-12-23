@@ -189,7 +189,7 @@ codeunit 70134 "MJS Whse. Put-away Mgt."
             end;
             Line.Get(PutAwayHeader.Type, PutAwayHeader."No.", Line."Line No.");
             if Line."Bin Code" <> BinCode then begin
-                Line.Validate("Bin Code", BinCode);
+                OperationMgt.SetLineBin(Line, BinCode);
                 Line.Modify(true);
             end;
             if (SuggestedBin <> '') and (BinCode <> SuggestedBin) then
@@ -299,6 +299,7 @@ codeunit 70134 "MJS Whse. Put-away Mgt."
     local procedure SetPlaceBin(var PutAwayHeader: Record "Warehouse Activity Header"; ItemNo: Code[20]; BinCode: Code[20])
     var
         WhseActivityLine: Record "Warehouse Activity Line";
+        OperationMgt: Codeunit "MJS Whse. Operation Mgt.";
     begin
         if BinCode = '' then exit;
         WhseActivityLine.SetRange("Activity Type", PutAwayHeader.Type);
@@ -307,7 +308,7 @@ codeunit 70134 "MJS Whse. Put-away Mgt."
         WhseActivityLine.SetRange("Action Type", WhseActivityLine."Action Type"::Place);
         if WhseActivityLine.FindSet(true)then repeat EnsureDifferentFromTakeBin(PutAwayHeader, ItemNo, BinCode);
                 if WhseActivityLine."Bin Code" <> BinCode then begin
-                    WhseActivityLine.Validate("Bin Code", BinCode);
+                    OperationMgt.SetLineBin(WhseActivityLine, BinCode);
                     WhseActivityLine.Modify(true);
                 end;
             until WhseActivityLine.Next() = 0;

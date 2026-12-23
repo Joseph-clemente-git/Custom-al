@@ -349,7 +349,7 @@ page 70119 "MJS Sales Order Campaign API"
     [ServiceEnabled]
     procedure addItemLine(var actionContext: WebServiceActionContext; itemNumber: Code[20]; quantity: Decimal; unitPrice: Decimal; applyUnitPrice: Boolean; discountPercent: Decimal; locationCode: Code[10])
     begin
-        AddItemLineInternal(actionContext, itemNumber, '', quantity, unitPrice, applyUnitPrice, discountPercent, locationCode);
+        AddItemLineInternal(actionContext, itemNumber, '', '', quantity, unitPrice, applyUnitPrice, discountPercent, locationCode);
     end;
     /// <summary>
     /// Adds an item line and validates its Item Variant Code through the
@@ -359,10 +359,20 @@ page 70119 "MJS Sales Order Campaign API"
     [ServiceEnabled]
     procedure addItemVariantLine(var actionContext: WebServiceActionContext; itemNumber: Code[20]; variantCode: Code[10]; quantity: Decimal; unitPrice: Decimal; applyUnitPrice: Boolean; discountPercent: Decimal; locationCode: Code[10])
     begin
-        AddItemLineInternal(actionContext, itemNumber, variantCode, quantity, unitPrice, applyUnitPrice, discountPercent, locationCode);
+        AddItemLineInternal(actionContext, itemNumber, variantCode, '', quantity, unitPrice, applyUnitPrice, discountPercent, locationCode);
+    end;
+    /// <summary>
+    /// Adds an item line in the unit of measure the order was encoded in. The
+    /// quantity and unit price are per that unit. The two actions above leave
+    /// the item's default sales unit; they are kept for older clients.
+    /// </summary>
+    [ServiceEnabled]
+    procedure addItemUomLine(var actionContext: WebServiceActionContext; itemNumber: Code[20]; variantCode: Code[10]; unitOfMeasureCode: Code[10]; quantity: Decimal; unitPrice: Decimal; applyUnitPrice: Boolean; discountPercent: Decimal; locationCode: Code[10])
+    begin
+        AddItemLineInternal(actionContext, itemNumber, variantCode, unitOfMeasureCode, quantity, unitPrice, applyUnitPrice, discountPercent, locationCode);
     end;
 
-    local procedure AddItemLineInternal(var actionContext: WebServiceActionContext; itemNumber: Code[20]; variantCode: Code[10]; quantity: Decimal; unitPrice: Decimal; applyUnitPrice: Boolean; discountPercent: Decimal; locationCode: Code[10])
+    local procedure AddItemLineInternal(var actionContext: WebServiceActionContext; itemNumber: Code[20]; variantCode: Code[10]; unitOfMeasureCode: Code[10]; quantity: Decimal; unitPrice: Decimal; applyUnitPrice: Boolean; discountPercent: Decimal; locationCode: Code[10])
     var
         SalesLine: Record "Sales Line";
         NextLineNo: Integer;
@@ -384,6 +394,8 @@ page 70119 "MJS Sales Order Campaign API"
         SalesLine.Validate("No.", itemNumber);
         if variantCode <> '' then SalesLine.Validate("Variant Code", variantCode);
         if locationCode <> '' then SalesLine.Validate("Location Code", locationCode);
+        // After the variant (which resets the unit), before quantity and price.
+        if unitOfMeasureCode <> '' then SalesLine.Validate("Unit of Measure Code", unitOfMeasureCode);
         SalesLine.Validate(Quantity, quantity);
         if applyUnitPrice then SalesLine.Validate("Unit Price", unitPrice);
         // A caller that priced the line also priced its discount: clear a

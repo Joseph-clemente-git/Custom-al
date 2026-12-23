@@ -41,7 +41,7 @@ page 70100 "MJS Registered Pick Line API"
                 {
                     Caption = 'Line No.';
                 }
-                field(whseActivityNo; Rec."Whse. Activity No.")
+                field(whseActivityNo; Rec."MJS Whse. Activity No.")
                 {
                     Caption = 'Whse. Activity No.';
                 }

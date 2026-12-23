@@ -38,7 +38,7 @@ page 70108 "MJS Registered Put-away API"
                 {
                     Caption = 'Line No.';
                 }
-                field(whseActivityNo; Rec."Whse. Activity No.")
+                field(whseActivityNo; Rec."MJS Whse. Activity No.")
                 {
                     Caption = 'Whse. Activity No.';
                 }
